@@ -123,6 +123,10 @@ PY
 
 浏览器端已验证：画布完成绘制、统计数字与 JSON 一致、悬停 Tooltip 正常显示、无运行时错误。
 
+## 创作说明
+
+本项目由 AI 模型 `DeepSeek-V4.1-Flash-1017` 使用提示词 [`prompts.md`](prompts.md) 通过一轮对话在 34 分钟内完成。
+
 ## 数据来源
 
 - [Torrer/TrinityCore-3.3.5-data](https://github.com/Torrer/TrinityCore-3.3.5-data)：公开的 TrinityCore 3.3.5a maps / vmaps / mmaps 数据。
