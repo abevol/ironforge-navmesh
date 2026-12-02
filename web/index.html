@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Ironforge NavMesh · 铁炉堡寻路网格分析</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IF</div>
+        <div class="brand-copy">
+          <div class="brand-title">IRONFORGE NAVMESH</div>
+          <div class="brand-sub">铁炉堡 · 寻路网格空间分析看板</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="status"><i></i>NAVMESH READY</span>
+        <span class="tag">MAP 0 · EASTERN KINGDOMS</span>
+        <span class="tag tag-strong">MMAP v5</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel main-panel" aria-labelledby="mainTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="mainTitle">俯视图 · 每格显示已标记的最低可行楼面</h2>
+            <p class="eyebrow">MINIMUM WALKABLE ELEVATION PER CELL</p>
+          </div>
+          <div class="z-legend" aria-label="海拔色阶">
+            <span>LOW</span>
+            <div class="z-bar"></div>
+            <span>HIGH</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="mainCanvas"></canvas>
+          <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+          <div id="loading" class="loading">
+            <div class="loading-ring"></div>
+            <div class="loading-copy">
+              <b>正在解析寻路网格</b>
+              <span>LOADING IRONFORGE NAVMESH…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-foot">
+          <span><b>4.1667</b> 码 / 格 · <b>128 × 128</b> 格瓦片</span>
+          <span class="foot-hint"><i></i>悬停任意网格查看最低 / 最高楼面</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="card heat-card" aria-labelledby="heatTitle">
+          <div class="card-head">
+            <h3 id="heatTitle">同坐标的楼面重叠</h3>
+            <span class="micro">Z-STACK DENSITY</span>
+          </div>
+          <div class="mini-wrap">
+            <canvas id="miniCanvas"></canvas>
+          </div>
+          <div class="legend" aria-label="楼层重叠图例">
+            <span><i style="background:#4a5568"></i>1 个</span>
+            <span><i style="background:#4fd1c5"></i>2 个</span>
+            <span><i style="background:#f6ad55"></i>3 个及以上</span>
+          </div>
+        </section>
+
+        <section class="card stats-card" aria-labelledby="statsTitle">
+          <div class="card-head">
+            <h3 id="statsTitle">原始数据统计</h3>
+            <span class="micro">LIVE TOTALS</span>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row">
+              <span class="stat-value" data-stat="cells">0</span>
+              <span class="stat-label">个有可行面的 X/Y 格</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-value" data-stat="records">0</span>
+              <span class="stat-label">个可行面记录</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-value" data-stat="multi">0</span>
+              <span class="stat-label">个格含多层可行面</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card source-card" aria-labelledby="sourceTitle">
+          <div class="card-head">
+            <h3 id="sourceTitle">数据来源</h3>
+            <span class="micro">PROVENANCE</span>
+          </div>
+          <ul class="source-list">
+            <li><span class="source-k">01</span><span>NavPack · Format 5 <em>(开源寻路网格解析)</em></span></li>
+            <li><span class="source-k">02</span><span>东部王国 · 128 × 128 格瓦片</span></li>
+            <li><span class="source-k">03</span><span>4.1667 码/格 · WMO 区域标记</span></li>
+          </ul>
+          <a class="source-link" id="sourceLink" href="#" target="_blank" rel="noreferrer">
+            <span>Torrer / TrinityCore-3.3.5-data</span><span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-foot">
+      <span>IRONFORGE · DETOUR v7 · FORMAT 5</span>
+      <span id="generatedAt">GENERATED FROM PUBLIC MMAP DATA</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
